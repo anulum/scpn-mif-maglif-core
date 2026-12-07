@@ -10,7 +10,7 @@ SCPN MIF MagLIF Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN MIF MagLIF Core — Three Stages That Define The Class">
+       alt="Two aligned diagnostic views compare a liner silhouette and a magnetized region.">
 </div>
 
 # SCPN MIF MagLIF Core
@@ -23,6 +23,7 @@ SCPN MIF MagLIF Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20MIF%20MagLIF%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for magnetised liner inertial fusion
 (MagLIF-class) systems within the SCPN Reactor Systems Research Group. This
@@ -101,6 +102,74 @@ artefact, and no parameter set describes or validates any real machine. Liner-ma
 configuration facets, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-mif-maglif-core @ git+https://github.com/anulum/scpn-mif-maglif-core.git@v0.1.0"
+```
+
+The optional CAD back-end (B-rep geometry and STEP export) is the `cad`
+extra; it also needs the host's OpenGL utility library (`libglu1-mesa` on
+Debian and Ubuntu):
+
+```bash
+python -m pip install "scpn-mif-maglif-core[cad] @ git+https://github.com/anulum/scpn-mif-maglif-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and both packages are then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-mif-maglif-core.git
+cd scpn-mif-maglif-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-kernels.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic MagLIF configuration and evaluate the level-0
+flux-conserving axial field of its premagnetised fuel at a radial
+convergence of 20. The parameter set describes no real machine; the
+registry pin is the one this repository binds to.
+
+```python
+from scpn_mif_maglif_core import configuration_from_record
+from scpn_mif_maglif_core.physics import compressed_axial_field_t
+
+record = {
+    "identifier": "maglif",
+    "liner": {"outer_radius_mm": 3.0, "wall_thickness_mm": 0.5, "length_mm": 10.0},
+    "drive": {"peak_current_ma": 20.0, "axial_field_t": 15.0, "preheat_energy_kj": 2.0},
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+print(configuration.digest_sha256())
+field_t = compressed_axial_field_t(initial_field_t=15.0, convergence_ratio=20.0)
+print(f"{field_t:.0f} T at convergence 20")
+```
+
+It prints the configuration digest and the compressed field:
+
+```text
+2d51e28fec40dc64ad62879f84498103301fd84a58e025d58fb79a53e06eff0e
+6000 T at convergence 20
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -138,8 +207,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

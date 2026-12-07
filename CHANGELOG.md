@@ -12,9 +12,15 @@ SCPN MIF MagLIF Core — CHANGELOG
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-08
+
 
 ### Added
 
+- Installation and quick-start sections in the README; a test runs the
+  example, compares its output with the README text, checks that every
+  install command names the tag of the declared version and that the
+  hash-locked install builds without build isolation after the build lock.
 - Level-0 physics benchmark (`benchmarks/level0_physics.py`) after the
   ecosystem standard, with a committed local smoke artefact, and
   `docs/benchmarks.md` stating the computation contract of every kernel and
@@ -119,6 +125,19 @@ SCPN MIF MagLIF Core — CHANGELOG
 
 ### Changed
 
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
+  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
+  writes `repo_header.png`.
+- The development and audit tools move to ruff 0.17.6, mypy 2.4.1, pytest
+  9.2.0, coverage 7.18.0, hypothesis 6.170.29, PyYAML 6.0.4, types-PyYAML
+  6.0.12.20261206, reuse 6.3.0 and cyclonedx-bom 9.0.2, with every lock
+  regenerated; the code-scanning, Scorecard and Go set-up actions and the
+  reuse and typos hooks move to their newest releases, and the Scorecard
+  workflow publishes its result.
 - The advisory liner-asymmetry band (1–1000 MHz), the sub-ns arrival-timing
   bound and the ~1 µs shot-duration bound are described as declared design
   bounds in the findings, VALIDATION and ADR 0003. They were attributed to
