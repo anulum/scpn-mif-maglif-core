@@ -26,11 +26,9 @@ SCPN-MIF-MAGLIF-CORE — README illustration metadata
           <rdf:li>SCPN-MIF-MAGLIF-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:3ec2ed2aa6559e9089c627d9b9cc62694de8c7c20f636e68e056e82458fd38a3</dc:identifier>
-      <dc:source>Original illustration urn:sha256:a6ba9688e6cd0b59db792a0c09f45d4ae8a0e655b73cc4351fc06f9287248ced. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
