@@ -18,7 +18,7 @@ configuration carries its hardware in millimetres, the current in
 megaamperes and the preheat in kilojoules):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/drive.py` | azimuthal drive field `mu0 I / (2 pi r)` at the liner surface, drive pressure `B^2 / 2 mu0`, annular liner mass `rho pi (r_o^2 - r_i^2) l`, kinetic energy at the declared velocity, preheat energy per fuel volume | `* /`, the constant `pi` |
 | `physics/compression.py` | compressed axial field `B_0 (r_0 / r)^2`, density gain `(r_0 / r)^2`, adiabatic temperature gain `(r_0 / r)^(2 (gamma - 1))` | `* /`, **one real power** |
 | `physics/level0.py` | the composed record with canonical bytes and SHA-256 digest | composition, JSON serialisation |
@@ -51,14 +51,14 @@ and 2000 records, 3 warm-up passes, 20 timed passes.
 ### `closed_forms` (drive field and pressure, liner mass, compressed field, density and temperature gains per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 3.936 | 5.520 | 6.049 | 3.950 | 254071 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 63.049 | 87.440 | 92.041 | 63.880 | 15861 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

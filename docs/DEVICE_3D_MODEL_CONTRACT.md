@@ -17,7 +17,7 @@ from the code rather than from a template. Design record:
 ## The two tiers
 
 | Tier | Record | Schema | Built from |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | G1, tessellated | `DeviceModel3D` | `scpn.maglif-3d-model.v1` 1.0.0 | the library's `geometry` group |
 | G2, B-rep | `DeviceModelCAD` | `scpn.maglif-cad-model.v1` 1.0.0 | the library's `cad` group |
 
@@ -29,7 +29,7 @@ without a B-rep back-end.
 ## Units and frame
 
 | Quantity | Value |
-|---|---|
+| --- | --- |
 | length | metre |
 | handedness | right |
 | axis | `z` along the axis of the liner and of the coil pair |
@@ -42,7 +42,7 @@ field names carry the unit.
 ## The bodies, in this order
 
 | Name | Role | Material token |
-|---|---|---|
+| --- | --- | --- |
 | `fuel_column` | `fuel` | `fuel_gas` |
 | `liner_shell` | `liner` | `liner_metal` |
 | `laser_entrance_window` | `window` | `window_foil` |
